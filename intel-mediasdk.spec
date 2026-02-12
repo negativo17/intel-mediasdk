@@ -5,7 +5,7 @@
 Name:       intel-mediasdk
 Epoch:      1
 Version:    23.2.2
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Hardware-accelerated video processing on Intel integrated GPUs library
 URL:        http://mediasdk.intel.com
 License:    MIT
@@ -13,6 +13,7 @@ ExclusiveArch:  x86_64
 
 Source0:    https://github.com/Intel-Media-SDK/MediaSDK/archive/%{name}-%{version}.tar.gz
 Patch0:     https://patch-diff.githubusercontent.com/raw/Intel-Media-SDK/MediaSDK/pull/2998.patch
+Patch1:     https://src.fedoraproject.org/rpms/intel-mediasdk/raw/rawhide/f/intel-mediasdk-cpp17.patch
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -114,6 +115,9 @@ questions and issues.
 %{_libdir}/libmfx-tracer.so.%{mfx_version}
 
 %changelog
+* Thu Feb 12 2026 Simone Caronni <negativo17@gmail.com> - 1:23.2.2-2
+- Fix build on Fedora 44+.
+
 * Tue May 23 2023 Simone Caronni <negativo17@gmail.com> - 1:23.2.2-1
 - Update to 23.2.2.
 
